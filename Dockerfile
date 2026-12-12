@@ -79,6 +79,11 @@ RUN curl -LsSf https://astral.sh/uv/install.sh | env UV_INSTALL_DIR="/usr/local/
 # install task
 RUN sh -c "$(curl --location https://taskfile.dev/install.sh)" -- -d -b /usr/local/bin
 
+# install meta (gitkb/meta) - multi-repo workspace CLI (latest release)
+RUN curl -fsSL https://raw.githubusercontent.com/gitkb/meta/main/install.sh \
+    | INSTALL_DIR=/usr/local/bin bash \
+ && meta --version
+
 # install oss util
 RUN curl https://gosspublic.alicdn.com/ossutil/install.sh | bash
 
